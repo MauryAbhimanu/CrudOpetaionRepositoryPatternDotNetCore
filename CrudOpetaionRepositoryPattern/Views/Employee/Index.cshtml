@@ -1,0 +1,49 @@
+﻿@model CrudOpetaionRepositoryPattern.Models.Employee
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2 class="mt-3">Employees List</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary mb-3">Add New Employee</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Salary</th>
+          
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null )
+        {
+            if (Model.ListEmployee!=null  && Model.ListEmployee.Count>0)
+            {
+                foreach (var emp in Model.ListEmployee)
+                {
+                    <tr>
+                        <td>@emp.EmployeeId</td>
+                        <td>@emp.Name</td>
+                        <td>@emp.Department</td>
+                        <td>@emp.Salary.ToString("C")</td>
+                     
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@emp.EmployeeId" class="btn btn-sm btn-warning">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@emp.EmployeeId" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+            
+        }
+        
+        
+    </tbody>
+</table>
